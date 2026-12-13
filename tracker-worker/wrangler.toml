@@ -1,0 +1,12 @@
+name = "donkden-90k-acres-tracker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://cosmicvn-blip.github.io"
+
+# Created automatically by Deploy-Tracker-Worker.bat (or `npx wrangler d1 create donkden-tracker-db`)
+[[d1_databases]]
+binding = "DB"
+database_name = "donkden-tracker-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

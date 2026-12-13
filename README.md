@@ -28,3 +28,14 @@ npm install
 npm run build
 npm run preview
 ```
+
+## Thống kê lượt truy cập & IP riêng tư (Cloudflare Worker + D1)
+
+Thư mục `tracker-worker/` chứa backend Cloudflare Worker + D1 hoàn toàn miễn phí để ghi nhận **tổng lượt truy cập, IP, quốc gia, thành phố, nhà mạng (ISP)** và hiển thị trên trang `/admin` riêng tư có mật khẩu bảo vệ (`ADMIN_SECRET` lưu bảo mật trên server Cloudflare, không lộ trong repo Public).
+
+1. Nhấp đúp `Deploy-Tracker-Worker.bat` (cần tài khoản Cloudflare miễn phí).
+2. Nhập mật khẩu `ADMIN_SECRET` cho trang riêng tư `/admin`.
+3. Script sẽ tự tạo D1 database, deploy Worker, cập nhật `VITE_TRACKER_URL` và publish lại GitHub Pages.
+4. Truy cập `https://<worker-của-bạn>.workers.dev/admin` để xem toàn bộ lượt truy cập & IP.
+   * Mẹo: mở trang web chính kèm `?notrack=1` một lần trên máy/điện thoại của bạn để không tự đếm chính mình.
+

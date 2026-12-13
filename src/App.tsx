@@ -28,6 +28,7 @@ import { CommandSearchModal } from './components/CommandSearchModal';
 import { WeaponDetailModal } from './components/WeaponDetailModal';
 import { UnitDetailModal } from './components/UnitDetailModal';
 import { PolicyDetailModal } from './components/PolicyDetailModal';
+import { trackVisit } from './utils/tracker';
 
 type TabKey = 'assistant' | 'analyzer' | 'weapons' | 'units' | 'policies' | 'playbook';
 
@@ -39,6 +40,10 @@ const WarRoomShell: React.FC = () => {
   const [selectedWeapon, setSelectedWeapon] = useState<Weapon | null>(null);
   const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
   const [selectedPolicy, setSelectedPolicy] = useState<Policy | null>(null);
+
+  useEffect(() => {
+    trackVisit(mode);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
